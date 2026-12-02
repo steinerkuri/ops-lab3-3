@@ -1,12 +1,12 @@
 名字: d2-heal
-开始: 2026-11-23T22:07:44+08:00
+开始: 2026-12-02T22:09:07+08:00
 主机: Linux 6.8.0-147-generic x86_64
 CPU: 4 个逻辑核；General Purpose Processor
-内存: 7556 MiB，available 6502 MiB
+内存: 7556 MiB，available 5828 MiB
 systemd: systemd 255 (255.4-1ubuntu8.17)
 loadgen: 绑定的核 0-1；缺口阈值 0.2s
-仓库提交: 208b336，未提交的改动 11 处
-压测命令: bin/loadgen '-url' 'http://127.0.0.1:8080/api/courses/1' '-plan' '160@480s'
+仓库提交: 208b336，未提交的改动 15 处
+压测命令: bin/loadgen '-url' 'http://127.0.0.1:8080/api/courses/1' '-plan' '168@480s'
 lbd /config:
 {
   "addr": "127.0.0.1:8080",
@@ -26,8 +26,8 @@ lbd /config:
   "outlier_error_rate": 0.2,
   "outlier_max_frac": 0.34,
   "outlier_eject": "30s",
-  "events": "data/lbd-events.csv",
-  "started": "2026-11-23T22:03:35+08:00"
+  "events": "/home/cmm/lab3/data/d-all-20261202-final2/heal/lbd-events.csv",
+  "started": "2026-12-02T22:08:30+08:00"
 }
 lbd /backends:
 [
@@ -82,11 +82,11 @@ scaler /config:
   "env": "",
   "version": "v1",
   "base_port": 8101,
-  "data": "/home/cmm/lab3/data",
+  "data": "/home/cmm/lab3/data/d-all-20261202-final2/heal",
   "lb": "http://127.0.0.1:8090",
   "prom": "http://127.0.0.1:9090",
   "admin": "127.0.0.1:8091",
-  "started": "2026-11-23T22:02:45+08:00",
+  "started": "2026-12-02T22:08:32+08:00",
   "node_size": 0,
   "node_wait": "0s"
 }
@@ -96,22 +96,22 @@ scaler /instances:
     "addr": "127.0.0.1:8101",
     "version": "v1",
     "state": "ready",
-    "created": "22:02:52",
+    "created": "22:08:32",
     "restarts": 0
   },
   {
     "addr": "127.0.0.1:8102",
     "version": "v1",
     "state": "ready",
-    "created": "22:02:52",
+    "created": "22:08:32",
     "restarts": 0
   },
   {
     "addr": "127.0.0.1:8103",
     "version": "v1",
     "state": "ready",
-    "created": "22:02:52",
+    "created": "22:08:32",
     "restarts": 0
   }
 ]
-结束: 2026-11-23T22:15:46+08:00
+结束: 2026-12-02T22:17:09+08:00

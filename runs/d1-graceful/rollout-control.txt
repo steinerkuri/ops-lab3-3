@@ -1,6 +1,5 @@
-2026-11-23T19:20:18+08:00
-trigger_unix_ms=1795432818258
-run_start=1795432788 mode=graceful version=v3
+2026-12-02T22:01:37+08:00
+trigger_unix_ms=1796220097041
+run_start=1796220067 mode=graceful version=v3
 开始滚动发布
 
-仅表示已受理；完成时间请查看 scaler 日志与 instances.csv。

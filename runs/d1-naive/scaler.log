@@ -1,33 +1,92 @@
-2026/11/23 18:50:58 scaler：固定 3 个实例；实例 25% CPU、128M 内存、核 2；拉镜像 20s；决策周期 15s；日志在 /home/cmm/lab3/data
-2026/11/23 18:50:58 127.0.0.1:8101 v1 created 补足到 3 个
-2026/11/23 18:50:58 127.0.0.1:8102 v1 created 补足到 3 个
-2026/11/23 18:50:58 127.0.0.1:8103 v1 created 补足到 3 个
-2026/11/23 18:51:19 127.0.0.1:8101 v1 started 进程已启动，预热中
-2026/11/23 18:51:19 127.0.0.1:8102 v1 started 进程已启动，预热中
-2026/11/23 18:51:19 127.0.0.1:8103 v1 started 进程已启动，预热中
-2026/11/23 18:52:22 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 18:52:22 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 18:52:22 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 18:56:20 负载开始于 18:56:19；定时表从这时算起
-2026/11/23 18:56:49 滚动发布到 v2（naive），共 3 个实例
-2026/11/23 18:56:49 127.0.0.1:8101 v1 stopped SIGKILL（直接替换）
-2026/11/23 18:56:49 127.0.0.1:8101 v2 created 直接替换
-2026/11/23 18:56:49 127.0.0.1:8101 v2 started 同一端口上的新版本，不等就绪
-2026/11/23 18:56:50 127.0.0.1:8101 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
-2026/11/23 18:56:53 127.0.0.1:8101 v2 unready lbd 判为不健康
-2026/11/23 18:56:54 127.0.0.1:8102 v1 stopped SIGKILL（直接替换）
-2026/11/23 18:56:54 127.0.0.1:8102 v2 created 直接替换
-2026/11/23 18:56:54 127.0.0.1:8102 v2 started 同一端口上的新版本，不等就绪
-2026/11/23 18:56:55 127.0.0.1:8102 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
-2026/11/23 18:56:58 127.0.0.1:8102 v2 unready lbd 判为不健康
-2026/11/23 18:56:59 127.0.0.1:8103 v1 stopped SIGKILL（直接替换）
-2026/11/23 18:56:59 127.0.0.1:8103 v2 created 直接替换
-2026/11/23 18:56:59 127.0.0.1:8103 v2 started 同一端口上的新版本，不等就绪
-2026/11/23 18:57:00 127.0.0.1:8103 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
-2026/11/23 18:57:01 127.0.0.1:8103 v2 unready lbd 判为不健康
-2026/11/23 18:57:04 滚动发布到 v2 完成
-2026/11/23 18:57:52 127.0.0.1:8101 v2 ready lbd 判为健康
-2026/11/23 18:57:55 127.0.0.1:8101 v2 unready lbd 判为不健康
-2026/11/23 18:57:57 127.0.0.1:8101 v2 ready lbd 判为健康
-2026/11/23 18:57:57 127.0.0.1:8102 v2 ready lbd 判为健康
-2026/11/23 18:58:02 127.0.0.1:8103 v2 ready lbd 判为健康
+Dec 02 18:18:05 ecs-course-01 systemd[1]: Started lab3-cmm-d1-naive-controller.service - /home/cmm/lab3/bin/scaler -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d1-rerun-20261202/naive -bin /home/cmm/lab3/bin/enrolld.
+Dec 02 18:18:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:18:05 scaler：固定 3 个实例；实例 25% CPU、128M 内存、核 2；拉镜像 20s；决策周期 15s；日志在 /home/cmm/lab3/data/d1-rerun-20261202/naive
+Dec 02 18:18:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:18:05 127.0.0.1:8101 v1 created 补足到 3 个
+Dec 02 18:18:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:18:05 127.0.0.1:8102 v1 created 补足到 3 个
+Dec 02 18:18:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:18:05 127.0.0.1:8103 v1 created 补足到 3 个
+Dec 02 18:18:26 ecs-course-01 scaler[2909261]: 2026/12/02 18:18:26 127.0.0.1:8101 v1 started 进程已启动，预热中
+Dec 02 18:18:26 ecs-course-01 scaler[2909261]: 2026/12/02 18:18:26 127.0.0.1:8102 v1 started 进程已启动，预热中
+Dec 02 18:18:26 ecs-course-01 scaler[2909261]: 2026/12/02 18:18:26 127.0.0.1:8103 v1 started 进程已启动，预热中
+Dec 02 18:19:29 ecs-course-01 scaler[2909261]: 2026/12/02 18:19:29 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 18:19:29 ecs-course-01 scaler[2909261]: 2026/12/02 18:19:29 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 18:19:29 ecs-course-01 scaler[2909261]: 2026/12/02 18:19:29 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 18:19:31 ecs-course-01 scaler[2909261]: 2026/12/02 18:19:31 负载开始于 18:19:30；定时表从这时算起
+Dec 02 18:20:00 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:00 滚动发布到 v2（naive），共 3 个实例
+Dec 02 18:20:00 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:00 127.0.0.1:8101 v1 stopped SIGKILL（直接替换）
+Dec 02 18:20:00 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:00 127.0.0.1:8101 v2 created 直接替换
+Dec 02 18:20:00 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:00 127.0.0.1:8101 v2 started 同一端口上的新版本，不等就绪
+Dec 02 18:20:00 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:00 127.0.0.1:8101 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
+Dec 02 18:20:03 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:03 127.0.0.1:8101 v2 unready lbd 判为不健康
+Dec 02 18:20:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:05 127.0.0.1:8102 v1 stopped SIGKILL（直接替换）
+Dec 02 18:20:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:05 127.0.0.1:8102 v2 created 直接替换
+Dec 02 18:20:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:05 127.0.0.1:8102 v2 started 同一端口上的新版本，不等就绪
+Dec 02 18:20:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:05 127.0.0.1:8102 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
+Dec 02 18:20:08 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:08 127.0.0.1:8102 v2 unready lbd 判为不健康
+Dec 02 18:20:10 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:10 127.0.0.1:8103 v1 stopped SIGKILL（直接替换）
+Dec 02 18:20:10 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:10 127.0.0.1:8103 v2 created 直接替换
+Dec 02 18:20:10 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:10 127.0.0.1:8103 v2 started 同一端口上的新版本，不等就绪
+Dec 02 18:20:10 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:10 127.0.0.1:8103 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
+Dec 02 18:20:11 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:11 127.0.0.1:8103 v2 unready lbd 判为不健康
+Dec 02 18:20:15 ecs-course-01 scaler[2909261]: 2026/12/02 18:20:15 滚动发布到 v2 完成
+Dec 02 18:21:02 ecs-course-01 scaler[2909261]: 2026/12/02 18:21:02 127.0.0.1:8101 v2 ready lbd 判为健康
+Dec 02 18:21:05 ecs-course-01 scaler[2909261]: 2026/12/02 18:21:05 127.0.0.1:8101 v2 unready lbd 判为不健康
+Dec 02 18:21:07 ecs-course-01 scaler[2909261]: 2026/12/02 18:21:07 127.0.0.1:8102 v2 ready lbd 判为健康
+Dec 02 18:21:08 ecs-course-01 scaler[2909261]: 2026/12/02 18:21:08 127.0.0.1:8101 v2 ready lbd 判为健康
+Dec 02 18:21:12 ecs-course-01 scaler[2909261]: 2026/12/02 18:21:12 127.0.0.1:8103 v2 ready lbd 判为健康
+Dec 02 18:22:51 ecs-course-01 scaler[2909261]: 2026/12/02 18:22:51 停止全部实例…
+Dec 02 18:22:51 ecs-course-01 systemd[1]: Stopping lab3-cmm-d1-naive-controller.service - /home/cmm/lab3/bin/scaler -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d1-rerun-20261202/naive -bin /home/cmm/lab3/bin/enrolld...
+Dec 02 18:22:51 ecs-course-01 scaler[2909261]: 2026/12/02 18:22:51 127.0.0.1:8103 v2 stopped SIGKILL
+Dec 02 18:22:51 ecs-course-01 scaler[2909261]: 2026/12/02 18:22:51 127.0.0.1:8102 v2 stopped SIGKILL
+Dec 02 18:22:51 ecs-course-01 scaler[2909261]: 2026/12/02 18:22:51 127.0.0.1:8101 v2 stopped SIGKILL
+Dec 02 18:22:51 ecs-course-01 systemd[1]: lab3-cmm-d1-naive-controller.service: Deactivated successfully.
+Dec 02 18:22:51 ecs-course-01 systemd[1]: Stopped lab3-cmm-d1-naive-controller.service - /home/cmm/lab3/bin/scaler -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d1-rerun-20261202/naive -bin /home/cmm/lab3/bin/enrolld.
+Dec 02 18:22:51 ecs-course-01 systemd[1]: lab3-cmm-d1-naive-controller.service: Consumed 2.776s CPU time.
+Dec 02 21:44:14 ecs-course-01 systemd[1]: Started lab3-cmm-d1-naive-controller.service - /home/cmm/lab3/data/d-all-20261202-final/scaler -admin 127.0.0.1:18091 -lb http://127.0.0.1:18090 -prom http://127.0.0.1:19090 -base-port 18101 -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d-all-20261202-final/naive -bin /home/cmm/lab3/bin/enrolld.
+Dec 02 21:44:14 ecs-course-01 scaler[2967840]: 2026/12/02 21:44:14 scaler：固定 3 个实例；实例 25% CPU、128M 内存、核 2；拉镜像 20s；决策周期 15s；日志在 /home/cmm/lab3/data/d-all-20261202-final/naive
+Dec 02 21:44:14 ecs-course-01 scaler[2967840]: 2026/12/02 21:44:14 127.0.0.1:18101 v1 created 补足到 3 个
+Dec 02 21:44:14 ecs-course-01 scaler[2967840]: 2026/12/02 21:44:14 127.0.0.1:18102 v1 created 补足到 3 个
+Dec 02 21:44:14 ecs-course-01 scaler[2967840]: 2026/12/02 21:44:14 127.0.0.1:18103 v1 created 补足到 3 个
+Dec 02 21:44:35 ecs-course-01 scaler[2967840]: 2026/12/02 21:44:35 127.0.0.1:18101 v1 started 进程已启动，预热中
+Dec 02 21:44:35 ecs-course-01 scaler[2967840]: 2026/12/02 21:44:35 127.0.0.1:18102 v1 started 进程已启动，预热中
+Dec 02 21:44:35 ecs-course-01 scaler[2967840]: 2026/12/02 21:44:35 127.0.0.1:18103 v1 started 进程已启动，预热中
+Dec 02 21:45:18 ecs-course-01 scaler[2967840]: 2026/12/02 21:45:18 停止全部实例…
+Dec 02 21:45:18 ecs-course-01 systemd[1]: Stopping lab3-cmm-d1-naive-controller.service - /home/cmm/lab3/data/d-all-20261202-final/scaler -admin 127.0.0.1:18091 -lb http://127.0.0.1:18090 -prom http://127.0.0.1:19090 -base-port 18101 -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d-all-20261202-final/naive -bin /home/cmm/lab3/bin/enrolld...
+Dec 02 21:45:18 ecs-course-01 scaler[2967840]: 2026/12/02 21:45:18 调用 lbd 失败：DELETE /backends?addr=127.0.0.1%3A18101：Delete "http://127.0.0.1:18090/backends?addr=127.0.0.1%3A18101": dial tcp 127.0.0.1:18090: connect: connection refused
+Dec 02 21:45:18 ecs-course-01 scaler[2967840]: 2026/12/02 21:45:18 调用 lbd 失败：DELETE /backends?addr=127.0.0.1%3A18102：Delete "http://127.0.0.1:18090/backends?addr=127.0.0.1%3A18102": dial tcp 127.0.0.1:18090: connect: connection refused
+Dec 02 21:45:18 ecs-course-01 scaler[2967840]: 2026/12/02 21:45:18 调用 lbd 失败：DELETE /backends?addr=127.0.0.1%3A18103：Delete "http://127.0.0.1:18090/backends?addr=127.0.0.1%3A18103": dial tcp 127.0.0.1:18090: connect: connection refused
+Dec 02 21:45:18 ecs-course-01 scaler[2967840]: 2026/12/02 21:45:18 127.0.0.1:18101 v1 stopped SIGKILL
+Dec 02 21:45:18 ecs-course-01 scaler[2967840]: 2026/12/02 21:45:18 127.0.0.1:18102 v1 stopped SIGKILL
+Dec 02 21:45:18 ecs-course-01 scaler[2967840]: 2026/12/02 21:45:18 127.0.0.1:18103 v1 stopped SIGKILL
+Dec 02 21:45:18 ecs-course-01 systemd[1]: lab3-cmm-d1-naive-controller.service: Deactivated successfully.
+Dec 02 21:45:18 ecs-course-01 systemd[1]: Stopped lab3-cmm-d1-naive-controller.service - /home/cmm/lab3/data/d-all-20261202-final/scaler -admin 127.0.0.1:18091 -lb http://127.0.0.1:18090 -prom http://127.0.0.1:19090 -base-port 18101 -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d-all-20261202-final/naive -bin /home/cmm/lab3/bin/enrolld.
+Dec 02 21:54:52 ecs-course-01 systemd[1]: Started lab3-cmm-d1-naive-controller.service - /home/cmm/lab3/data/d-all-20261202-final2/scaler -admin 127.0.0.1:8091 -lb http://127.0.0.1:8090 -prom http://127.0.0.1:9090 -base-port 8101 -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d-all-20261202-final2/naive -bin /home/cmm/lab3/bin/enrolld.
+Dec 02 21:54:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:54:52 scaler：固定 3 个实例；实例 25% CPU、128M 内存、核 2；拉镜像 20s；决策周期 15s；日志在 /home/cmm/lab3/data/d-all-20261202-final2/naive
+Dec 02 21:54:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:54:52 127.0.0.1:8101 v1 created 补足到 3 个
+Dec 02 21:54:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:54:52 127.0.0.1:8102 v1 created 补足到 3 个
+Dec 02 21:54:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:54:52 127.0.0.1:8103 v1 created 补足到 3 个
+Dec 02 21:55:13 ecs-course-01 scaler[2970489]: 2026/12/02 21:55:13 127.0.0.1:8101 v1 started 进程已启动，预热中
+Dec 02 21:55:13 ecs-course-01 scaler[2970489]: 2026/12/02 21:55:13 127.0.0.1:8102 v1 started 进程已启动，预热中
+Dec 02 21:55:13 ecs-course-01 scaler[2970489]: 2026/12/02 21:55:13 127.0.0.1:8103 v1 started 进程已启动，预热中
+Dec 02 21:56:16 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:16 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 21:56:16 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:16 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 21:56:16 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:16 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 21:56:18 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:18 负载开始于 21:56:17；定时表从这时算起
+Dec 02 21:56:47 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:47 滚动发布到 v2（naive），共 3 个实例
+Dec 02 21:56:47 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:47 127.0.0.1:8101 v1 stopped SIGKILL（直接替换）
+Dec 02 21:56:47 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:47 127.0.0.1:8101 v2 created 直接替换
+Dec 02 21:56:47 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:47 127.0.0.1:8101 v2 started 同一端口上的新版本，不等就绪
+Dec 02 21:56:47 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:47 127.0.0.1:8101 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
+Dec 02 21:56:50 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:50 127.0.0.1:8101 v2 unready lbd 判为不健康
+Dec 02 21:56:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:52 127.0.0.1:8102 v1 stopped SIGKILL（直接替换）
+Dec 02 21:56:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:52 127.0.0.1:8102 v2 created 直接替换
+Dec 02 21:56:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:52 127.0.0.1:8102 v2 started 同一端口上的新版本，不等就绪
+Dec 02 21:56:53 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:53 127.0.0.1:8102 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量
+Dec 02 21:56:55 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:55 127.0.0.1:8102 v2 unready lbd 判为不健康
+Dec 02 21:56:57 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:57 127.0.0.1:8103 v1 stopped SIGKILL（直接替换）
+Dec 02 21:56:57 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:57 127.0.0.1:8103 v2 created 直接替换
+Dec 02 21:56:57 ecs-course-01 scaler[2970489]: 2026/12/02 21:56:57 127.0.0.1:8103 v2 started 同一端口上的新版本，不等就绪
+Dec 02 21:57:02 ecs-course-01 scaler[2970489]: 2026/12/02 21:57:02 滚动发布到 v2 完成
+Dec 02 21:57:49 ecs-course-01 scaler[2970489]: 2026/12/02 21:57:49 127.0.0.1:8101 v2 ready lbd 判为健康
+Dec 02 21:57:52 ecs-course-01 scaler[2970489]: 2026/12/02 21:57:52 127.0.0.1:8101 v2 unready lbd 判为不健康
+Dec 02 21:57:55 ecs-course-01 scaler[2970489]: 2026/12/02 21:57:55 127.0.0.1:8101 v2 ready lbd 判为健康
+Dec 02 21:57:55 ecs-course-01 scaler[2970489]: 2026/12/02 21:57:55 127.0.0.1:8102 v2 ready lbd 判为健康
+Dec 02 21:58:00 ecs-course-01 scaler[2970489]: 2026/12/02 21:58:00 127.0.0.1:8103 v2 assumed-up 直接替换，未等就绪，lbd 仍按健康分流量

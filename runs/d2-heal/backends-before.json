@@ -1,0 +1,29 @@
+[
+  {
+    "addr": "127.0.0.1:8101",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  },
+  {
+    "addr": "127.0.0.1:8102",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  },
+  {
+    "addr": "127.0.0.1:8103",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  }
+]

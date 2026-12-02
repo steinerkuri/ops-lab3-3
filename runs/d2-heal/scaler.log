@@ -1,88 +1,81 @@
-2026/11/23 22:02:45 停掉上次留下的 lab3-inst-8101.service
-2026/11/23 22:02:48 停掉上次留下的 lab3-inst-8102.service
-2026/11/23 22:02:50 停掉上次留下的 lab3-inst-8103.service
-2026/11/23 22:02:52 scaler：固定 3 个实例；实例 25% CPU、64M 内存、核 2；拉镜像 20s；决策周期 15s；日志在 /home/cmm/lab3/data
-2026/11/23 22:02:52 负载开始于 19:19:48；定时表从这时算起
-2026/11/23 22:02:52 127.0.0.1:8101 v1 created 补足到 3 个
-2026/11/23 22:02:52 127.0.0.1:8102 v1 created 补足到 3 个
-2026/11/23 22:02:52 127.0.0.1:8103 v1 created 补足到 3 个
-2026/11/23 22:03:12 127.0.0.1:8101 v1 started 进程已启动，预热中
-2026/11/23 22:03:12 调用 lbd 失败：POST /backends?init=down&addr=127.0.0.1%3A8101：Post "http://127.0.0.1:8090/backends?init=down&addr=127.0.0.1%3A8101": dial tcp 127.0.0.1:8090: connect: connection refused
-2026/11/23 22:03:12 127.0.0.1:8102 v1 started 进程已启动，预热中
-2026/11/23 22:03:12 调用 lbd 失败：POST /backends?init=down&addr=127.0.0.1%3A8102：Post "http://127.0.0.1:8090/backends?init=down&addr=127.0.0.1%3A8102": dial tcp 127.0.0.1:8090: connect: connection refused
-2026/11/23 22:03:12 调用 lbd 失败：POST /backends?init=down&addr=127.0.0.1%3A8103：Post "http://127.0.0.1:8090/backends?init=down&addr=127.0.0.1%3A8103": dial tcp 127.0.0.1:8090: connect: connection refused
-2026/11/23 22:03:12 127.0.0.1:8103 v1 started 进程已启动，预热中
-2026/11/23 22:03:36 127.0.0.1:8101 v1 registered lbd 里没有它（lbd 重启过？），重新登记，等健康检查
-2026/11/23 22:03:36 127.0.0.1:8102 v1 registered lbd 里没有它（lbd 重启过？），重新登记，等健康检查
-2026/11/23 22:03:36 127.0.0.1:8103 v1 registered lbd 里没有它（lbd 重启过？），重新登记，等健康检查
-2026/11/23 22:03:39 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 22:03:39 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:03:39 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 22:07:45 负载开始于 22:07:44；定时表从这时算起
-2026/11/23 22:08:53 127.0.0.1:8101 v1 restarted systemd 第 1 次重启；上一次结果 success
-2026/11/23 22:08:53 127.0.0.1:8102 v1 restarted systemd 第 1 次重启；上一次结果 success
-2026/11/23 22:08:53 127.0.0.1:8103 v1 restarted systemd 第 1 次重启；上一次结果 success
-2026/11/23 22:08:54 127.0.0.1:8101 v1 unready lbd 判为不健康
-2026/11/23 22:08:54 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:08:54 127.0.0.1:8103 v1 unready lbd 判为不健康
-2026/11/23 22:09:05 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 22:09:05 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:09:06 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 22:10:11 127.0.0.1:8102 v1 restarted systemd 第 2 次重启；上一次结果 success
-2026/11/23 22:10:12 127.0.0.1:8101 v1 restarted systemd 第 2 次重启；上一次结果 success
-2026/11/23 22:10:12 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:10:13 127.0.0.1:8101 v1 unready lbd 判为不健康
-2026/11/23 22:10:13 127.0.0.1:8103 v1 restarted systemd 第 2 次重启；上一次结果 success
-2026/11/23 22:10:14 127.0.0.1:8103 v1 unready lbd 判为不健康
-2026/11/23 22:10:23 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:10:24 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 22:10:25 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 22:11:26 127.0.0.1:8102 v1 restarted systemd 第 3 次重启；上一次结果 success
-2026/11/23 22:11:27 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:11:31 127.0.0.1:8101 v1 restarted systemd 第 3 次重启；上一次结果 success
-2026/11/23 22:11:32 127.0.0.1:8101 v1 unready lbd 判为不健康
-2026/11/23 22:11:32 127.0.0.1:8103 v1 restarted systemd 第 3 次重启；上一次结果 success
-2026/11/23 22:11:33 127.0.0.1:8103 v1 unready lbd 判为不健康
-2026/11/23 22:11:38 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:11:43 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 22:11:43 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:11:44 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 22:11:45 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:12:34 127.0.0.1:8102 v1 restarted systemd 第 4 次重启；上一次结果 success
-2026/11/23 22:12:35 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:12:45 127.0.0.1:8101 v1 restarted systemd 第 4 次重启；上一次结果 success
-2026/11/23 22:12:46 127.0.0.1:8101 v1 unready lbd 判为不健康
-2026/11/23 22:12:46 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:12:47 127.0.0.1:8103 v1 restarted systemd 第 4 次重启；上一次结果 success
-2026/11/23 22:12:48 127.0.0.1:8103 v1 unready lbd 判为不健康
-2026/11/23 22:12:51 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:12:53 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:12:57 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 22:12:57 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:12:59 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:12:59 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 22:13:35 127.0.0.1:8102 v1 restarted systemd 第 5 次重启；上一次结果 success
-2026/11/23 22:13:36 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:13:48 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:13:54 127.0.0.1:8101 v1 restarted systemd 第 5 次重启；上一次结果 success
-2026/11/23 22:13:55 127.0.0.1:8101 v1 unready lbd 判为不健康
-2026/11/23 22:14:00 127.0.0.1:8103 v1 restarted systemd 第 5 次重启；上一次结果 success
-2026/11/23 22:14:01 127.0.0.1:8103 v1 unready lbd 判为不健康
-2026/11/23 22:14:04 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:14:06 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 22:14:06 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:14:12 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 22:14:42 127.0.0.1:8102 v1 restarted systemd 第 6 次重启；上一次结果 success
-2026/11/23 22:14:43 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:14:54 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:15:06 127.0.0.1:8101 v1 restarted systemd 第 6 次重启；上一次结果 success
-2026/11/23 22:15:07 127.0.0.1:8101 v1 unready lbd 判为不健康
-2026/11/23 22:15:13 127.0.0.1:8103 v1 restarted systemd 第 6 次重启；上一次结果 success
-2026/11/23 22:15:14 127.0.0.1:8103 v1 unready lbd 判为不健康
-2026/11/23 22:15:17 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:15:18 127.0.0.1:8101 v1 ready lbd 判为健康
-2026/11/23 22:15:19 127.0.0.1:8102 v1 ready lbd 判为健康
-2026/11/23 22:15:25 127.0.0.1:8103 v1 ready lbd 判为健康
-2026/11/23 22:15:47 127.0.0.1:8102 v1 restarted systemd 第 7 次重启；上一次结果 success
-2026/11/23 22:15:48 127.0.0.1:8102 v1 unready lbd 判为不健康
-2026/11/23 22:15:59 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:08:32 ecs-course-01 systemd[1]: Started lab3-cmm-d1-heal-controller.service - /home/cmm/lab3/data/d-all-20261202-final2/scaler -admin 127.0.0.1:8091 -lb http://127.0.0.1:8090 -prom http://127.0.0.1:9090 -base-port 8101 -mode fixed -replicas 3 -cpus 2 -version v1 -data /home/cmm/lab3/data/d-all-20261202-final2/heal -bin /home/cmm/lab3/bin/enrolld -restart on-failure -memory 64M -args "-warmup 10s -work 1000000 -leak-kb 16".
+Dec 02 22:08:32 ecs-course-01 scaler[2977104]: 2026/12/02 22:08:32 scaler：固定 3 个实例；实例 25% CPU、64M 内存、核 2；拉镜像 20s；决策周期 15s；日志在 /home/cmm/lab3/data/d-all-20261202-final2/heal
+Dec 02 22:08:32 ecs-course-01 scaler[2977104]: 2026/12/02 22:08:32 127.0.0.1:8101 v1 created 补足到 3 个
+Dec 02 22:08:32 ecs-course-01 scaler[2977104]: 2026/12/02 22:08:32 127.0.0.1:8102 v1 created 补足到 3 个
+Dec 02 22:08:32 ecs-course-01 scaler[2977104]: 2026/12/02 22:08:32 127.0.0.1:8103 v1 created 补足到 3 个
+Dec 02 22:08:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:08:53 127.0.0.1:8101 v1 started 进程已启动，预热中
+Dec 02 22:08:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:08:53 127.0.0.1:8102 v1 started 进程已启动，预热中
+Dec 02 22:08:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:08:53 127.0.0.1:8103 v1 started 进程已启动，预热中
+Dec 02 22:09:06 ecs-course-01 scaler[2977104]: 2026/12/02 22:09:06 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 22:09:06 ecs-course-01 scaler[2977104]: 2026/12/02 22:09:06 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:09:06 ecs-course-01 scaler[2977104]: 2026/12/02 22:09:06 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:09:07 ecs-course-01 scaler[2977104]: 2026/12/02 22:09:07 负载开始于 22:09:07；定时表从这时算起
+Dec 02 22:10:12 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:12 127.0.0.1:8103 v1 restarted systemd 第 1 次重启；上一次结果 success
+Dec 02 22:10:13 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:13 127.0.0.1:8101 v1 restarted systemd 第 1 次重启；上一次结果 success
+Dec 02 22:10:13 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:13 127.0.0.1:8102 v1 restarted systemd 第 1 次重启；上一次结果 success
+Dec 02 22:10:13 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:13 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:10:14 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:14 127.0.0.1:8101 v1 unready lbd 判为不健康
+Dec 02 22:10:14 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:14 127.0.0.1:8102 v1 unready lbd 判为不健康
+Dec 02 22:10:24 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:24 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:10:25 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:25 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 22:10:25 ecs-course-01 scaler[2977104]: 2026/12/02 22:10:25 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:11:24 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:24 127.0.0.1:8103 v1 restarted systemd 第 2 次重启；上一次结果 success
+Dec 02 22:11:25 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:25 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:11:28 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:28 127.0.0.1:8101 v1 restarted systemd 第 2 次重启；上一次结果 success
+Dec 02 22:11:28 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:28 127.0.0.1:8102 v1 restarted systemd 第 2 次重启；上一次结果 success
+Dec 02 22:11:29 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:29 127.0.0.1:8101 v1 unready lbd 判为不健康
+Dec 02 22:11:29 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:29 127.0.0.1:8102 v1 unready lbd 判为不健康
+Dec 02 22:11:36 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:36 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:11:39 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:39 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:11:40 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:40 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 22:11:40 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:40 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:11:42 ecs-course-01 scaler[2977104]: 2026/12/02 22:11:42 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:12:32 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:32 127.0.0.1:8103 v1 restarted systemd 第 3 次重启；上一次结果 success
+Dec 02 22:12:33 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:33 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:12:41 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:41 127.0.0.1:8101 v1 restarted systemd 第 3 次重启；上一次结果 success
+Dec 02 22:12:41 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:41 127.0.0.1:8102 v1 restarted systemd 第 3 次重启；上一次结果 success
+Dec 02 22:12:42 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:42 127.0.0.1:8101 v1 unready lbd 判为不健康
+Dec 02 22:12:42 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:42 127.0.0.1:8102 v1 unready lbd 判为不健康
+Dec 02 22:12:44 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:44 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:12:47 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:47 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:12:50 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:50 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:12:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:53 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 22:12:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:12:53 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:13:35 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:35 127.0.0.1:8103 v1 restarted systemd 第 4 次重启；上一次结果 success
+Dec 02 22:13:36 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:36 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:13:47 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:47 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:13:52 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:52 127.0.0.1:8101 v1 restarted systemd 第 4 次重启；上一次结果 success
+Dec 02 22:13:52 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:52 127.0.0.1:8102 v1 restarted systemd 第 4 次重启；上一次结果 success
+Dec 02 22:13:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:53 127.0.0.1:8101 v1 unready lbd 判为不健康
+Dec 02 22:13:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:53 127.0.0.1:8102 v1 unready lbd 判为不健康
+Dec 02 22:13:57 ecs-course-01 scaler[2977104]: 2026/12/02 22:13:57 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:14:00 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:00 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:14:04 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:04 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:14:04 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:04 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:14:05 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:05 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 22:14:07 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:07 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:14:35 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:35 127.0.0.1:8103 v1 restarted systemd 第 5 次重启；上一次结果 success
+Dec 02 22:14:36 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:36 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:14:47 ecs-course-01 scaler[2977104]: 2026/12/02 22:14:47 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:15:00 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:00 127.0.0.1:8102 v1 restarted systemd 第 5 次重启；上一次结果 success
+Dec 02 22:15:01 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:01 127.0.0.1:8102 v1 unready lbd 判为不健康
+Dec 02 22:15:03 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:03 127.0.0.1:8101 v1 restarted systemd 第 5 次重启；上一次结果 success
+Dec 02 22:15:04 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:04 127.0.0.1:8101 v1 unready lbd 判为不健康
+Dec 02 22:15:08 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:08 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:15:11 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:11 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:15:12 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:12 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:15:15 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:15 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 22:15:37 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:37 127.0.0.1:8103 v1 restarted systemd 第 6 次重启；上一次结果 success
+Dec 02 22:15:38 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:38 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:15:49 ecs-course-01 scaler[2977104]: 2026/12/02 22:15:49 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:16:10 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:10 127.0.0.1:8102 v1 restarted systemd 第 6 次重启；上一次结果 success
+Dec 02 22:16:11 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:11 127.0.0.1:8102 v1 unready lbd 判为不健康
+Dec 02 22:16:14 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:14 127.0.0.1:8101 v1 restarted systemd 第 6 次重启；上一次结果 success
+Dec 02 22:16:15 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:15 127.0.0.1:8101 v1 unready lbd 判为不健康
+Dec 02 22:16:19 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:19 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:16:22 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:22 127.0.0.1:8102 v1 ready lbd 判为健康
+Dec 02 22:16:22 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:22 127.0.0.1:8103 v1 ready lbd 判为健康
+Dec 02 22:16:26 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:26 127.0.0.1:8101 v1 ready lbd 判为健康
+Dec 02 22:16:41 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:41 127.0.0.1:8103 v1 restarted systemd 第 7 次重启；上一次结果 success
+Dec 02 22:16:42 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:42 127.0.0.1:8103 v1 unready lbd 判为不健康
+Dec 02 22:16:53 ecs-course-01 scaler[2977104]: 2026/12/02 22:16:53 127.0.0.1:8103 v1 ready lbd 判为健康

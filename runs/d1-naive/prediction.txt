@@ -1,0 +1,2 @@
+2026-12-02T21:44:09.111361+08:00
+168 RPS; C=84; CPU2 shared; each quota25%; memory128M for D1. Naive 70-75s; around8400 no-backend errors plus transition. Graceful about256-260s and zero errors if capacity sufficient. D2 memory64M warmup10s leak16KiB/request, per-instance56rps, leak0.875MiB/s, OOM estimate(64-13)/0.875=58.3s, correlated restarts possible.
